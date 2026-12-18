@@ -682,6 +682,9 @@ accept no title or description in the wallet schema.
    dependants with their parents. A stable file (handle, profile) whose new bytes equal what's on chain is
    dropped, so it's never paid for twice (A122).
 5. When the wallet returns, the synced changes become "waiting for Cardano" and get no Sync button (A122).
+   Write receipts export `runId` and `submitted: true` (plus `policyId` for saves) from the final step after
+   `submitTxs`. They never export its transaction CBOR: DX only needs a boolean receipt, and verifies storage
+   separately below. With `noWait`, this receipt does not mean ledger confirmation. Connection exports are unchanged.
    Poll per disk one path whose new bytes differ from its old ones (every save to a disk has one: a new file
    or a changed one) until its SHA-512 matches → "Saved".
 
