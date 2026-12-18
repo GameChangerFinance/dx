@@ -26,6 +26,10 @@
 
 ---
 
+<p align="center">
+  <img src="assets/readme/demo.gif" alt="DX demo: editing a profile" width="800" />
+</p>
+
 ## ✊ Why DX
 
 DX is an X clone, made because we love X. We love its look, its speed and the way it brings people together, so DX
