@@ -784,6 +784,11 @@ an explicit CSP change. Google's current snippets and CSP guidance were checked 
 https://developers.google.com/tag-platform/devguides/existing and
 https://developers.google.com/tag-platform/security/guides/csp.
 
+Pages deployment retries twice after waits of 20 and 60 seconds if deployment fails. The upload runs only once:
+the artifact service may briefly return an empty listing after finalizing an upload
+(https://github.com/actions/deploy-pages/issues/451, checked 2026-12-18). A failed final attempt fails the job;
+a successful attempt supplies the environment URL. Cancellation skips retries.
+
 ## 11. Implementation phases
 | Phase | Scope |
 |---|---|

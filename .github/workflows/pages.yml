@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.deployment_final.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -44,4 +44,26 @@ jobs:
 
       - name: Deploy
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      # The artifact service can briefly return an empty listing after a successful upload.
+      # Retry deployment only: uploading again can create duplicate github-pages artifacts.
+      - name: Wait before retrying deployment
+        if: ${{ !cancelled() && steps.deployment.outcome == 'failure' }}
+        run: sleep 20
+
+      - name: Retry deployment
+        id: deployment_retry
+        if: ${{ !cancelled() && steps.deployment.outcome == 'failure' }}
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before final deployment attempt
+        if: ${{ !cancelled() && steps.deployment_retry.outcome == 'failure' }}
+        run: sleep 60
+
+      - name: Final deployment attempt
+        id: deployment_final
+        if: ${{ !cancelled() && steps.deployment_retry.outcome == 'failure' }}
         uses: actions/deploy-pages@v4
