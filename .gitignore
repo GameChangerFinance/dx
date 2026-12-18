@@ -1,0 +1,43 @@
+# Claude Code and agent working files
+.claude/
+egm_lite_*.md
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node (not used by DX; kept for tooling)
+node_modules/
+
+# Build and deploy output
+_site/
+dist/
+
+# Namespace dumps (tools/dump-namespace.py)
+data/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# temps
+tmp/
+temp/

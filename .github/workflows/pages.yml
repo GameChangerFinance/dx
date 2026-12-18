@@ -1,0 +1,46 @@
+# Deploys public/ to GitHub Pages on every push to main (the official app: https://gamechangerfinance.github.io/dx/).
+# One-time setup: Settings → Pages → Source: "GitHub Actions".
+# Optional analytics: add a variable (or secret) GA_TOKEN = your GA4 measurement id (G-XXXXXXX) to the
+# "github-pages" environment. Without it the site is deployed without analytics.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check security hashes are up to date
+        run: python3 tools/update-csp.py --check
+
+      - name: Build site
+        env:
+          GA_TOKEN: ${{ vars.GA_TOKEN || secrets.GA_TOKEN }}
+        run: python3 tools/build-pages.py public _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
