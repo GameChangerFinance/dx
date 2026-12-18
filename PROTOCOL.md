@@ -772,11 +772,17 @@ change `og:url`, `og:image` and `twitter:image`. The CSP allows `img-src 'self'`
 **Official site:** GitHub Pages, `https://gamechangerfinance.github.io/dx/`, deployed on every push to `main` by
 `.github/workflows/pages.yml`. The workflow fails if `tools/update-csp.py --check` does, then builds `_site/` from
 `public/` with `tools/build-pages.py`. Optional Google Analytics: when the `github-pages` environment has a
-`GA_TOKEN` variable or secret holding a GA4 measurement id (`G-…`), that copy of `index.html` (never `public/`) gets
-`<meta name="dx-ga">`, the gtag.js loader, `https://www.googletagmanager.com` in `script-src` and gtag's Trusted
-Types policy name `goog#html`. No id, or an id in another format, builds the site without analytics (a notice, never
-a failure). The app starts gtag only after the wallet reply has left the address, and never in a reply-capture
-window.
+`GA_TOKEN` variable or secret holding a GA4 measurement id (`G-…`) or Google Tag Manager container id (`GTM-…`),
+that copy of `index.html` (never `public/`) gets `<meta name="dx-ga">`, `https://www.googletagmanager.com` in
+`script-src` and Trusted Types policy names `dx-analytics` (the app's exact-URL loader) and `goog#html` (Google).
+No id, or an id in another format, builds the site without analytics (a notice, never a failure). After the wallet
+reply has left the address, the app initializes `dataLayer` and `gtag('js', new Date())`, then asynchronously loads
+`gtag/js` for GA4 or `gtm.js` for GTM. Only GA4 receives `gtag('config', id)`; GTM destinations are configured and
+published in Google Tag Manager. Neither loader runs in a reply-capture window. The CSP keeps inline scripts
+hash-protected and does not enable `unsafe-inline` or `unsafe-eval`; tags requiring additional permissions need
+an explicit CSP change. Google's current snippets and CSP guidance were checked on 2026-12-18:
+https://developers.google.com/tag-platform/devguides/existing and
+https://developers.google.com/tag-platform/security/guides/csp.
 
 ## 11. Implementation phases
 | Phase | Scope |
