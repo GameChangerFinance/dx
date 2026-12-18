@@ -283,4 +283,8 @@ Analytics.
 - [GameChanger's Project Catalyst proposals](https://github.com/GameChangerFinance/gamechanger.wallet/blob/main/catalyst/CATALYST.md).
 - [Cardano](https://cardano.org).
 
+## License
+
+DX is licensed under the [MIT License](LICENSE). 
+
 <p align="center"><b>Your keys. Your posts. Your network.</b><br />Built on Cardano · GCFS · GCScript DSL</p>
